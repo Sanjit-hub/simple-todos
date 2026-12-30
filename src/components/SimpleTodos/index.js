@@ -1,4 +1,6 @@
 import {Component} from 'react'
+import {v4 as uuidv4} from 'uuid'
+
 import TodoItem from '../TodoItem'
 
 import './index.css'
@@ -39,12 +41,66 @@ const initialTodosList = [
 ]
 
 class SimpleTodos extends Component {
-  state = {todosList: initialTodosList}
+  state = {todosList: initialTodosList, todoInputText: ''}
+
+  onChangeTodoInput = event => {
+    this.setState({todoInputText: event.target.value})
+  }
 
   deleteTodoItem = id => {
     const {todosList} = this.state
     const filteredTodosList = todosList.filter(todoItem => todoItem.id !== id)
     this.setState({todosList: filteredTodosList})
+  }
+
+  onClickAddTodo = () => {
+    const {todoInputText} = this.state
+    const trimmedText = todoInputText.trim()
+
+    if (trimmedText === '') {
+      return
+    }
+
+    const parts = trimmedText.split(' ')
+    const lastPart = parts[parts.length - 1]
+    const parsedCount = Number(lastPart)
+
+    const isCountValid =
+      parts.length > 1 && Number.isInteger(parsedCount) && parsedCount > 0
+    const count = isCountValid ? parsedCount : 1
+    const title = isCountValid ? parts.slice(0, -1).join(' ') : trimmedText
+
+    const newTodos = Array.from({length: count}, () => ({
+      id: uuidv4(),
+      title,
+    }))
+
+    this.setState(prevState => ({
+      todosList: [...prevState.todosList, ...newTodos],
+      todoInputText: '',
+    }))
+  }
+
+  renderTodoInputField = () => {
+    const {todoInputText} = this.state
+
+    return (
+      <>
+        <input
+          className="todo-input"
+          type="text"
+          value={todoInputText}
+          onChange={this.onChangeTodoInput}
+        />
+        <button
+          className="add-todo-btn"
+          type="button"
+          onClick={this.onClickAddTodo}
+        >
+          Add
+        </button>
+      </>
+    )
   }
 
   render() {
@@ -53,6 +109,9 @@ class SimpleTodos extends Component {
       <div className="bg-container">
         <div className="simple-todo-container">
           <h1 className="heading">Simple Todos</h1>
+          <div className="todo-input-container">
+            {this.renderTodoInputField()}
+          </div>
           <ul className="simple-todos-list">
             {todosList.map(todoItemObj => (
               <TodoItem

@@ -4,21 +4,73 @@
   justify-content: space-between;
 }
 
-.todo-item {
-  font-family: 'Roboto';
-  font-size: 20px;
-  text-align: left;
-  color: #000000;
+.todo-text-container {
+  width: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
-.delete-btn {
-  font-size: 14px;
-  border: 1px solid #ff0b37;
-  border-radius: 10px;
-  background-color: transparent;
-  color: #ff0b37;
-  padding: 5px 10px;
-  margin-left: 20px;
+.edit-todo-input {
+  flex: 1;
+  margin-right: 16px;
+  padding: 6px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #ff8542;
+  border-radius: 6px;
   outline: none;
+}
+
+.todo-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-right: 14px;
+  accent-color: #ff8542;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-title {
+  flex: 1;
+  margin: 0 16px 0 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #000000;
+  line-height: 1.4;
+}
+
+.todo-item {
+  font-family: 'Roboto';
+  font-size: 18px;
+  text-align: left;
+  color: #000000;
+  padding-left: 8px;
+}
+
+.checked-todo {
+  text-decoration: line-through;
+  color: #7e858e;
+}
+
+.btns-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 10px 22px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #ff8542;
+  border: 1px solid #ff8542;
+  border-radius: 8px;
   cursor: pointer;
 }
